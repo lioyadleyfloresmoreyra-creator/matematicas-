@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tayo Transpórtate Bien</title>
+    <style>
+        :root {
+            --principal: #D97742; /* Terracota */
+            --secundario: #F4A261; /* Mostaza */
+            --fondo: #FFEEDB; /* Arena clara */
+            --texto: #3B1F0B; /* Marrón oscuro */
+            --detalle: #E76F51; /* Rojo quemado */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--fondo);
+            margin: 0;
+            padding: 0;
+            color: var(--texto);
+        }
+
+        header {
+            background-color: var(--principal);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        nav {
+            background-color: var(--detalle);
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .intro, .objetivos, .mision-vision {
+            margin-bottom: 40px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .lugar {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .lugar img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .lugar h2 {
+            color: var(--principal);
+        }
+
+        footer {
+            background-color: var(--texto);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Tayo - Transpórtate Bien</h1>
+    <p>Tu guía de confianza para descubrir Santa Cruz de la Sierra</p>
+</header>
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#objetivos">Objetivos</a>
+    <a href="#mision">Misión y Visión</a>
+    <a href="#recomendaciones">Recomendaciones</a>
+</nav>
+
+<section id="inicio" class="intro">
+    <h2>Bienvenidos a Tayo</h2>
+    <p>Somos una empresa dedicada a brindar experiencias de transporte turístico seguras, cómodas y enriquecedoras en Santa Cruz de la Sierra, Bolivia. Nuestra misión es conectar a las personas con los destinos más maravillosos de nuestra región, promoviendo el turismo local con calidad y compromiso.</p>
+</section>
+
+<section id="objetivos" class="objetivos">
+    <h2>Objetivos</h2>
+    <ul>
+        <li>Fomentar el turismo interno y sostenible en Santa Cruz.</li>
+        <li>Ofrecer servicios de transporte turístico eficientes y seguros.</li>
+        <li>Conectar visitantes con los destinos más emblemáticos de la región.</li>
+        <li>Promover la cultura y riqueza natural cruceña.</li>
+    </ul>
+</section>
+
+<section id="mision" class="mision-vision">
+    <h2>Misión</h2>
+    <p>Brindar un servicio de transporte turístico de alta calidad, eficiente, seguro y amigable, destacando lo mejor de Santa Cruz y fomentando el desarrollo local.</p>
+
+    <h2>Visión</h2>
+    <p>Ser la empresa líder en transporte turístico en Bolivia, reconocida por su excelencia, innovación y compromiso con el medio ambiente y la cultura local.</p>
+</section>
+<section id="recomendaciones">
+    <h2>Recomendaciones Turísticas</h2>
+
+    <div class="lugar">
+        <h2>1. Plaza 24 de Septiembre</h2>
+        <img src="https://antipode-bolivia.com/Que-Voir/cathedrale-de-santa-cruz-et-la-place-24-de-septiembre-v1-1200-800.jpeg" alt="Plaza 24 de Septiembre">
+        <p>Es el corazón del centro histórico de Santa Cruz. Ideal para caminar, disfrutar de cafés y admirar la Catedral Metropolitana.</p>
+    </div>
+
+    <div class="lugar">
+        <h2>2. Biocentro Güembé</h2>
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/25/af/f1/el-componente-floristico.jpg?w=900&h=500&s=1" alt="Biocentro Guembe">
+        <p>Un paraíso ecológico con mariposario, orquideario, piscinas y actividades al aire libre para toda la familia.</p>
+    </div>
+
+    <div class="lugar">
+        <h2>3. Lomas de Arena</h2>
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/07/77/c8/44/parque-lomas-de-arena.jpg?w=1200&h=-1&s=1" alt="Lomas de Arena">
+        <p>Área protegida ideal para practicar sandboard, paseos en 4x4 y apreciar la naturaleza única del oriente boliviano.</p>
+    </div>
+
+    <div class="lugar">
+        <h2>4. Ventura Mall</h2>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Ventura_Mall_desde_el_4to_Anillo_-_Santa_Cruz_de_la_Sierra%2C_Bolivia.jpg" alt="Ventura Mall">
+        <p>El centro comercial más moderno de la ciudad. Perfecto para compras, cine, gastronomía y entretenimiento.</p>
+    </div>
+
+    <div class="lugar">
+        <h2>5. Jardín Botánico</h2>
+        <img src="https://www.gmsantacruz.gob.bo/images/jardin-botanico_3.jpg" alt="Jardín Botánico">
+        <p>Espacio verde donde se conserva la flora del oriente boliviano. Perfecto para caminatas y avistamiento de aves.</p>
+    </div>
+
+    <div class="lugar">
+        <h2>6. Aqualand</h2>
+        <img src="https://d1bvpoagx8hqbg.cloudfront.net/originals/bolivia-santa-cruz-aqualand-749969e09e8ca7310a1103ca3272068a.jpg" alt="Aqualand">
+        <p>El parque acuático más grande de Bolivia, con toboganes, piscinas y diversión asegurada para toda la familia.</p>
+    </div>
+
+    <div class="lugar">
+        <h2>7. Parque El Arenal</h2>
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/3d/10/07/parque-el-arenal.jpg?w=1200&h=1200&s=1" alt="Parque El Arenal">
+        <p>Un hermoso parque urbano con laguna artificial, murales de arte e historia, y espacios para la recreación.</p>
+    </div>
+
+    <div class="lugar">
+        <h2>8. Samaipata</h2>
+        <img src="https://ahoraelpueblo.bo/images/2025/Noticias/Politica/02/SAMAHIPATA_030225.jpg" alt="Samaipata">
+        <p>Un destino cercano a Santa Cruz con montañas, cascadas y la famosa fortaleza arqueológica declarada Patrimonio de la Humanidad.</p>
+    </div>
+</section>
+<footer>
+    <p>&copy; 2025 Tayo Transpórtate Bien </p>
+</footer>
+
+</body>
+</html>

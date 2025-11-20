@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Generador de Problemas Matemáticos</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#51cfd8;--muted:#98a8b9}
+    *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;}
+    body{margin:0;min-height:100vh;background:linear-gradient(180deg,#030d1d 0%, #314969 100%);color:hsl(224, 11%, 59%);display:flex;align-items:center;justify-content:center;padding:24px}
+    .app{width:100%;max-width:960px}
+    header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    header h1{margin:0;font-size:20px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border-radius:12px;padding:18px;box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+    .controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+    label{font-size:13px;color:var(--muted)}
+    select,input[type=range]{background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit;padding:8px;border-radius:8px}
+    .question-area{display:flex;gap:18px;align-items:center}
+    .question-box{flex:1;padding:16px;border-radius:10px;background:rgba(255,255,255,0.02);display:flex;align-items:center;gap:12px}
+    .svg-icon{width:64px;height:64px;flex:0 0 64px;border-radius:8px;background:linear-gradient(135deg,#08394a,#25536e);display:grid;place-items:center}
+    .qtext{font-size:26px;font-weight:600}
+    .answer-area{display:flex;gap:8px;align-items:center}
+    input.answer{padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);width:160px;font-size:16px}
+    button{background:var(--accent);border:none;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600}
+    .muted{color:var(--muted);font-size:13px}
+    .feedback{margin-top:12px;font-weight:700}
+    .stats{display:flex;gap:18px;margin-top:12px}
+    .chip{background:rgba(255,255,255,0.02);padding:8px 10px;border-radius:999px;font-size:14px}
+    .choices{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .choice{background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+    footer{margin-top:12px;color:var(--muted);font-size:13px}
+    @media(max-width:640px){.question-area{flex-direction:column}.svg-icon{width:56px;height:56px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="card" style="padding:8px 12px;display:flex;align-items:center;gap:10px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <rect width="24" height="24" rx="6" fill="#042f36"/>
+          <path d="M8 12h8M12 8v8" stroke="#6ee7b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1>Generador de problemas matemáticos</h1>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="controls">
+        <div>
+          <label for="category">Categoría</label><br>
+          <select id="category">
+            <option value="arith">Aritmética (±×÷)</option>
+            <option value="mult">Multiplicación (tablas)</option>
+            <option value="frac">Fracciones (suma/resta simple)</option>
+            <option value="algebra">Álgebra (x + c = ?)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="difficulty">Dificultad: <span id="difLabel">Fácil</span></label><br>
+          <input id="difficulty" type="range" min="1" max="5" value="2" />
+        </div>
+
+        <div>
+          <label for="mode">Modo</label><br>
+          <select id="mode">
+            <option value="input">Respuesta escrita</option>
+            <option value="mcq">Opción múltiple</option>
+          </select>
+        </div>
+
+        <div style="display:flex;align-items:end;gap:8px">
+          <button id="newBtn">Nueva pregunta</button>
+        </div>
+      </div>
+
+      <div class="question-area">
+        <div class="question-box">
+          <div class="svg-icon" aria-hidden>
+            <!-- simple math svg icon -->
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="#6ee7b7" stroke-opacity="0.18" stroke-width="1.5"/>
+              <path d="M8 12h8M12 8v8" stroke="#6ee7b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div style="flex:1">
+            <div class="qtext" id="question">Pulsa "Nueva pregunta"</div>
+            <div class="muted" id="hint">Categoría: — | Dificultad: —</div>
+
+            <div class="choices" id="choices" style="display:none"></div>
+          </div>
+        </div>
+
+        <div style="min-width:220px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <input id="answerInput" class="answer" placeholder="Escribe tu respuesta" />
+            <div style="display:flex;gap:8px">
+              <button id="checkBtn">Comprobar</button>
+              <button id="showBtn">Mostrar respuesta</button>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="chip">Aciertos: <span id="correct">0</span></div>
+            <div class="chip">Fallos: <span id="wrong">0</span></div>
+            <div class="chip">Puntaje: <span id="score">0</span></div>
+          </div>
+
+          <div class="feedback" id="feedback"></div>
+        </div>
+      </div>
+
+      <footer>
+        Tip: Vive la vida no dejes que la vida te viva
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Utility helpers
+    const $ = (id)=>document.getElementById(id);
+    const rnd = (a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+    const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+
+    // State
+    let state = {answer:null, correct:0, wrong:0, score:0};
+
+    const difficultyMap = {1:'Muy fácil',2:'Fácil',3:'Medio',4:'Difícil',5:'Muy difícil'};
+
+    function updateDifLabel(){
+      const v = +$('difficulty').value;
+      $('difLabel').textContent = difficultyMap[v] || 'Fácil';
+    }
+
+    function generateProblem(){
+      const cat = $('category').value;
+      const dif = +$('difficulty').value;
+      const maxBase = [10,20,50,120,500][dif-1] || 20;
+      let q = '', answer = null, htmlChoices = null, hint = '';
+
+      if(cat === 'arith'){
+        const ops = ['+','-','*','/'];
+        // make division less often at low dif
+        const op = ops[ Math.random() < (dif/6) ? rnd(0,3) : rnd(0,2) ];
+        let a = rnd(1,maxBase);
+        let b = rnd(1,maxBase);
+        if(op === '/'){
+          // ensure clean division for easy levels
+          if(dif <= 3){
+            b = rnd(1,Math.max(2,Math.floor(maxBase/4)));
+            a = b * rnd(1,Math.max(1,Math.floor(maxBase/(b*1.5))));
+          }
+          answer = +(a / b).toFixed(2);
+        } else if(op === '*'){
+          answer = a * b;
+        } else if(op === '+'){
+          answer = a + b;
+        } else {
+          // subtraction, ensure positive sometimes
+          if(Math.random() < 0.6){ if(a<b){[a,b]=[b,a]} }
+          answer = a - b;
+        }
+        q = `${a} ${op} ${b} = ?`;
+        hint = `Aritmética — operación: ${op}`;
+      }
+      else if(cat === 'mult'){
+        const n = rnd(2,12);
+        const m = rnd(1, (dif<=2?12: (dif<=4?20:30)) );
+        answer = n*m;
+        q = `${n} × ${m} = ?`;
+        hint = `Tabla del ${n}`;
+      }
+      else if(cat === 'frac'){
+        // simple fractions addition/subtraction with common denom
+        const denom = rnd(2, (dif<=2?6:12) );
+        const a = rnd(1,denom-1);
+        const b = rnd(1,denom-1);
+        const op = Math.random()<0.5?'+':'-';
+        let num = (op=='+')? a+b : a-b;
+        // normalize to mixed number if needed
+        const whole = Math.floor(num/denom);
+        // present as simplified fraction or mixed
+        const gcd = (x,y)=>y?gcd(y,x%y):x;
+        const g = Math.abs(gcd(num,denom))||1;
+        answer = `${(num/g)}/${(denom/g)}`;
+        if(Math.abs(num) >= denom) {
+          const rem = Math.abs(num%denom);
+          const sgn = num<0?'-':'';
+          const part = rem? `${Math.abs(Math.floor(num/denom))} ${rem}/${denom}` : `${Math.floor(num/denom)}`;
+          // Note: for easy display we keep answer as fraction simplified. User can type either.
+        }
+        q = `${a}/${denom} ${op} ${b}/${denom} = ? (responde como fracción simplificada)`;
+        hint = `Fracciones con denominador ${denom}`;
+      }
+      else if(cat === 'algebra'){
+        // simple linear: x + c = d  or c*x = d
+        if(Math.random() < 0.6){
+          const x = rnd(-10,10);
+          const c = rnd(-10,10);
+          const d = x + c;
+          q = `x + (${c}) = ${d}. ¿x = ?`;
+          answer = x;
+          hint = 'Álgebra lineal básica';
+        } else {
+          const x = rnd(1,12);
+          const c = rnd(1,12);
+          const d = x * c;
+          q = `${c}x = ${d}. ¿x = ?`;
+          answer = x;
+          hint = 'Álgebra: despejar x';
+        }
+      }
+
+      // if mode == mcq compute choices
+      const mode = $('mode').value;
+      htmlChoices = null;
+      if(mode === 'mcq'){
+        // produce four choices with one correct and 3 distractors
+        const correct = answer;
+        const choices = new Set();
+        choices.add(String(correct));
+        while(choices.size < 4){
+          let val;
+          if(typeof correct === 'number'){
+            const jitter = Math.max(1, Math.round(Math.abs(correct)*0.2 + rnd(1,5)));
+            val = correct + rnd(-jitter,jitter);
+            // avoid duplicates
+            if(Math.abs(val - correct) < 0.001) val += rnd(1,3);
+          } else {
+            // answer is fraction string — make other fractions
+            const parts = String(correct).split('/');
+            const n = parseInt(parts[0])||0; const d = parseInt(parts[1])||1;
+            const nn = n + rnd(-2,2); const dd = Math.max(1,d + rnd(-1,2));
+            val = `${nn}/${dd}`;
+          }
+          choices.add(String(val));
+        }
+        const arr = Array.from(choices).sort(()=>Math.random()-0.5);
+        htmlChoices = arr.map(x=>({label:String(x),value:String(x)}));
+      }
+
+      // finalize state
+      state.answer = answer;
+      // render
+      $('question').textContent = q;
+      $('hint').textContent = `Categoría: ${cat} | Dificultad: ${difficultyMap[dif]}. ${hint}`;
+      $('feedback').textContent = '';
+      $('answerInput').value = '';
+
+      const choicesDiv = $('choices');
+      if(htmlChoices){
+        choicesDiv.innerHTML = '';
+        choicesDiv.style.display = 'flex';
+        htmlChoices.forEach(c=>{
+          const el = document.createElement('div');
+          el.className = 'choice';
+          el.textContent = c.label;
+          el.tabIndex = 0;
+          el.onclick = ()=>selectChoice(c.value);
+          el.onkeydown = (e)=>{ if(e.key==='Enter') selectChoice(c.value) };
+          choicesDiv.appendChild(el);
+        });
+      } else {
+        choicesDiv.style.display = 'none';
+        choicesDiv.innerHTML = '';
+      }
+    }
+
+    function selectChoice(val){
+      $('answerInput').value = val;
+      checkAnswer();
+    }
+
+    function normalizeUserInput(s){
+      if(s === null || s === undefined) return '';
+      return String(s).trim();
+    }
+
+    function checkAnswer(){
+      const raw = normalizeUserInput($('answerInput').value);
+      if(!raw){ $('feedback').textContent = 'Escribe o selecciona una respuesta.'; return; }
+      const correct = state.answer;
+      let ok = false;
+      // compare numbers or fractions
+      if(typeof correct === 'number'){
+        const num = Number(raw.replace(',', '.'));
+        if(!isNaN(num)){
+          // allow small tolerance for decimals
+          ok = Math.abs(num - correct) < 1e-2;
+        }
+      } else {
+        // treat both as fraction strings or integers
+        const san = raw.replace(/\s+/g,'');
+        const parseFrac = (str)=>{
+          if(str.includes('/')){
+            const p = str.split('/');
+            const a = Number(p[0]); const b = Number(p[1])||1;
+            return {n:a,d:b};
+          } else if(str.includes(' ')){
+            // mixed number like "1 1/2"
+            const parts = str.split(' ');
+            const whole = Number(parts[0]);
+            const frac = parts[1]||'0/1';
+            const p = frac.split('/');
+            const n = Number(p[0]); const d = Number(p[1])||1;
+            return {n: whole*d + Math.sign(whole)*n, d};
+          } else {
+            const a = Number(str);
+            if(!isNaN(a)) return {n:a,d:1};
+            return null;
+          }
+        }
+        const c = parseFrac(String(correct));
+        const u = parseFrac(san);
+        if(c && u){
+          // compare cross-multiplication
+          ok = (c.n * u.d) === (u.n * c.d);
+        }
+      }
+
+      if(ok){
+        state.correct += 1; state.score += 10;
+        $('feedback').textContent = '¡Correcto! 🎉';
+      } else {
+        state.wrong += 1; state.score -= 4;
+        $('feedback').textContent = 'Incorrecto ✖ — intenta de nuevo o pulsa "Mostrar respuesta"';
+      }
+      updateStats();
+    }
+
+    function showAnswer(){
+      if(state.answer === null){ $('feedback').textContent = 'No hay pregunta por ahora.'; return; }
+      $('feedback').textContent = `Respuesta: ${state.answer}`;
+    }
+
+    function updateStats(){
+      $('correct').textContent = state.correct;
+      $('wrong').textContent = state.wrong;
+      $('score').textContent = state.score;
+    }
+
+    // events
+    $('newBtn').addEventListener('click', generateProblem);
+    $('checkBtn').addEventListener('click', checkAnswer);
+    $('showBtn').addEventListener('click', showAnswer);
+    $('difficulty').addEventListener('input', ()=>{ updateDifLabel(); generateProblem(); });
+    $('category').addEventListener('change', generateProblem);
+    $('mode').addEventListener('change', ()=>{ generateProblem(); });
+
+    // initialize
+    updateDifLabel();
+    generateProblem();
+  </script>
+</body>
+</html>
